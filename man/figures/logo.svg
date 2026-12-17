@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Logo of the mhcnuggetsr R package: a hexagon sticker, 43.9 x 50.8 mm -->
+<svg xmlns="http://www.w3.org/2000/svg" width="518.6" height="600" viewBox="0 0 518.6 600">
+  <title>mhcnuggetsr</title>
+  <!-- Hexagon with border -->
+  <polygon points="259.3,6 513.4,153 513.4,447 259.3,594 5.2,447 5.2,153"
+           fill="#5d2e46" stroke="#f6ae2d" stroke-width="12" stroke-linejoin="round"/>
+
+  <!-- A peptide, as golden nuggets, bound in the groove of an MHC molecule -->
+  <!-- The MHC molecule, with its groove -->
+  <path d="M 129 215 C 129 330, 170 370, 259.3 370 C 348 370, 389 330, 389 215
+           C 372 215, 360 222, 352 240 C 340 290, 300 300, 259.3 300
+           C 218 300, 178 290, 166 240 C 158 222, 146 215, 129 215 Z"
+        fill="#e8d5e0"/>
+  <!-- The two helices that form the walls of the groove -->
+  <path d="M 140 232 q 10 -14 20 0 t 20 0 t 20 0" fill="none" stroke="#b08ba5"
+        stroke-width="7" stroke-linecap="round"/>
+  <path d="M 318 232 q 10 -14 20 0 t 20 0 t 20 0" fill="none" stroke="#b08ba5"
+        stroke-width="7" stroke-linecap="round"/>
+  <!-- The bond between the beads of the peptide -->
+  <polyline points="163,236 187,244 211,236 235,244 259,236 283,244 307,236 331,244 355,236"
+            fill="none" stroke="#f6ae2d" stroke-width="6"/>
+  <!-- The amino acids of the peptide -->
+  <circle cx="163.0" cy="236.0" r="13" fill="#f6ae2d"/>
+  <circle cx="187.0" cy="244.0" r="13" fill="#f6ae2d"/>
+  <circle cx="211.0" cy="236.0" r="13" fill="#f6ae2d"/>
+  <circle cx="235.0" cy="244.0" r="13" fill="#f6ae2d"/>
+  <circle cx="259.0" cy="236.0" r="13" fill="#f6ae2d"/>
+  <circle cx="283.0" cy="244.0" r="13" fill="#f6ae2d"/>
+  <circle cx="307.0" cy="236.0" r="13" fill="#f6ae2d"/>
+  <circle cx="331.0" cy="244.0" r="13" fill="#f6ae2d"/>
+  <circle cx="355.0" cy="236.0" r="13" fill="#f6ae2d"/>
+  <!-- Some sparkle on the nuggets -->
+  <circle cx="159.0" cy="232.0" r="4" fill="#fde3a7"/>
+  <circle cx="183.0" cy="240.0" r="4" fill="#fde3a7"/>
+  <circle cx="207.0" cy="232.0" r="4" fill="#fde3a7"/>
+  <circle cx="231.0" cy="240.0" r="4" fill="#fde3a7"/>
+  <circle cx="255.0" cy="232.0" r="4" fill="#fde3a7"/>
+  <circle cx="279.0" cy="240.0" r="4" fill="#fde3a7"/>
+  <circle cx="303.0" cy="232.0" r="4" fill="#fde3a7"/>
+  <circle cx="327.0" cy="240.0" r="4" fill="#fde3a7"/>
+  <circle cx="351.0" cy="232.0" r="4" fill="#fde3a7"/>
+  <!-- Prediction: a check mark -->
+  <circle cx="259.3" cy="170" r="30" fill="#f6ae2d"/>
+  <polyline points="245,170 255,180 275,160" fill="none" stroke="#5d2e46"
+            stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Name of the package -->
+  <text x="259.3" y="469" text-anchor="middle"
+        font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-weight="bold"
+        font-size="44" fill="#ffffff">mhcnuggetsr</text>
+</svg>

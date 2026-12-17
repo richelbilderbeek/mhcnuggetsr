@@ -13,7 +13,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# mhcnuggetsr
+# mhcnuggetsr <img src="man/figures/logo.svg" align="right" height="139" alt="mhcnuggetsr logo" />
 
 <!-- badges: start -->
 [![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-green.svg)](https://www.tidyverse.org/lifecycle/#stable)
