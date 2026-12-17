@@ -3,6 +3,8 @@
 
 # mhcnuggetsr <img src="man/figures/logo.svg" align="right" height="139" alt="mhcnuggetsr logo" />
 
+[Go to the nicely rendered website](https://richelbilderbeek.github.io/mhcnuggetsr/).
+
 <!-- badges: start -->
 
 [![Lifecycle:
