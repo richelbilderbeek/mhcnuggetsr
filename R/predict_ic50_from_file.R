@@ -108,45 +108,12 @@ predict_ic50_from_file <- function(
       "output: ", mhcnuggets_output_filename, "\n"
     )
   }
-  testthat::expect_true(reticulate::py_module_available("mhcnuggets"))
-  module <- reticulate::import(
-    module = "mhcnuggets"
-  )
-  module <- reticulate::import_from_path(
-    module = "mhcnuggets"
-  )
-  mhcnuggets_path <- normalizePath(
-    file.path(
-      normalizePath(
-        mhcnuggetsr::get_default_mhcnuggets_folder(
-          mhcnuggetsr_folder = mhcnuggets_options$mhcnuggetsr_folder
-        )
-      )
-    )
-  )
-  module <- reticulate::import_from_path(
-    module = "mhcnuggets",
-    path = mhcnuggets_path
-  )
-  # Really need this one
-  suppressWarnings(
-    module <- reticulate::import_from_path(
-      module = "mhcnuggets",
-      path = normalizePath(file.path(mhcnuggets_path, "mhcnuggets"))
-    )
-  )
-  # Really need this one
-  suppressWarnings(
-    module <- reticulate::import_from_path(
-      module = "mhcnuggets",
-      path = normalizePath(
-        file.path(mhcnuggets_path, "mhcnuggets", "mhcnuggets")
-      )
-    )
+  predict_module <- import_mhcnuggets_predict(
+    mhcnuggetsr_folder = mhcnuggets_options$mhcnuggetsr_folder
   )
 
   if (verbose) {
-    module$src$predict$predict(
+    predict_module$predict(
       class_ = mhcnuggets_options$mhc_class,
       peptides_path = normalized_peptides_path,
       mhc = mhcnuggets_options$mhc,
@@ -156,7 +123,7 @@ predict_ic50_from_file <- function(
   } else {
     suppressWarnings(
       suppressMessages(
-        module$src$predict$predict(
+        predict_module$predict(
           class_ = mhcnuggets_options$mhc_class,
           peptides_path = normalized_peptides_path,
           mhc = mhcnuggets_options$mhc,

@@ -2,6 +2,28 @@
 
 Newest versions at top.
 
+## mhcnuggetsr 1.2.7 (unreleased)
+
+### NEW FEATURES
+
+ * None
+
+### MINOR IMPROVEMENTS
+
+ * If a Python dependency of MHCnuggets cannot be imported,
+   the actual error is shown, instead of
+   `module 'mhcnuggets.src' has no attribute 'predict'`
+
+### BUG FIXES
+
+ * Predict using the cloned MHCnuggets GitHub repository, instead of the
+   version on PyPI, which does not work with recent versions of Keras.
+   Fixes [#13](https://github.com/richelbilderbeek/mhcnuggetsr/issues/13)
+
+### DEPRECATED AND DEFUNCT
+
+ * None
+
 ## mhcnuggetsr 1.2.2 (2026-07-02)
 
 ### NEW FEATURES

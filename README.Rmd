@@ -28,9 +28,11 @@ Branch   |[![GitHub Actions](man/figures/GitHubActions.png)](https://github.com/
 
 <!-- badges: end -->
 
-> mhcnuggetsr is broken, see [here](https://github.com/richelbilderbeek/mhcnuggetsr/issues/13), 
-> as the import of the `MHCnuggets` Python package by `reticulate``
-> fails. If you know how to fix this, please contact me
+> If predicting fails with
+> `AttributeError: 'builtin_function_or_method' object has no attribute '_tf_api_names'`,
+> your NumPy is too new for your TensorFlow. Install an older NumPy
+> in the Python environment that `reticulate` uses, for example with
+> `reticulate::py_install("numpy<2.6", pip = TRUE)`
 
 R package to work with [MHCnuggets](https://github.com/KarchinLab/mhcnuggets).
 
