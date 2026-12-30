@@ -9,7 +9,7 @@ predict_ic50(
   peptides,
   peptides_path = create_temp_peptides_path(),
   mhcnuggets_output_filename = mhcnuggetsr::create_temp_peptides_path(fileext = ".csv"),
-  verbose = FALSE
+  verbose = mhcnuggets_options$verbose
 )
 }
 \arguments{
@@ -23,7 +23,8 @@ as can be created by \link{create_mhcnuggets_options}.}
 \item{mhcnuggets_output_filename}{name of a temporary file where
 MHCnuggets writes its output to}
 
-\item{verbose}{set to \link{TRUE} for more debug information}
+\item{verbose}{set to \link{TRUE} for more debug information.
+By default, this is the \code{verbose} in the \code{mhcnuggets_options}}
 }
 \value{
 a tibble with two columns:

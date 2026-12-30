@@ -175,3 +175,29 @@ test_that("abuse, too long peptide", {
   )
   file.remove(peptides_path)
 })
+
+test_that("uses the verbose of the options", {
+
+  expect_equal(
+    quote(mhcnuggets_options$verbose),
+    formals(predict_ic50)$verbose
+  )
+  expect_equal(
+    quote(mhcnuggets_options$verbose),
+    formals(predict_ic50_from_file)$verbose
+  )
+
+  if (!is_mhcnuggets_installed()) return()
+
+  expect_message(
+    predict_ic50_from_file(
+      peptides_path = get_example_filename("test_peptides.peps"),
+      mhcnuggets_options = create_mhcnuggets_options(
+        mhc_class = "I",
+        mhc = "HLA-A02:01",
+        verbose = TRUE
+      )
+    ),
+    "Calling MHCnuggets"
+  )
+})

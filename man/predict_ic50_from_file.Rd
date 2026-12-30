@@ -11,7 +11,7 @@ predict_ic50_from_file(
   mhcnuggets_options,
   peptides_path,
   mhcnuggets_output_filename = mhcnuggetsr::create_temp_peptides_path(fileext = ".csv"),
-  verbose = FALSE
+  verbose = mhcnuggets_options$verbose
 )
 }
 \arguments{
@@ -24,7 +24,8 @@ as can be created by \link{create_mhcnuggets_options}.}
 the MHCnuggets results to. This file will be deleted at the end of
 the function if it passes successfully.}
 
-\item{verbose}{set to \link{TRUE} for more debug information}
+\item{verbose}{set to \link{TRUE} for more debug information.
+By default, this is the \code{verbose} in the \code{mhcnuggets_options}}
 }
 \description{
 Predict the half maximal inhibitory concentration (aka IC50) (in nM)

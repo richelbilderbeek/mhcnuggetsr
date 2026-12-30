@@ -6,7 +6,7 @@ Newest versions at top.
 
 ### NEW FEATURES
 
- * None
+ * Predictions use the `verbose` of the `mhcnuggets_options`
 
 ### MINOR IMPROVEMENTS
 

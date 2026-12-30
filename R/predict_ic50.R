@@ -11,6 +11,8 @@
 #' (1) \code{peptide}, which holds the peptide sequence, and
 #' (2) \code{ic50}, which holds the predicted IC50
 #' @inheritParams default_params_doc
+#' @param verbose set to \link{TRUE} for more debug information.
+#' By default, this is the \code{verbose} in the \code{mhcnuggets_options}
 #' @examples
 #' if (is_mhcnuggets_installed()) {
 #'
@@ -35,7 +37,7 @@ predict_ic50 <- function(
   mhcnuggets_output_filename = mhcnuggetsr::create_temp_peptides_path(
     fileext = ".csv"
   ),
-  verbose = FALSE
+  verbose = mhcnuggets_options$verbose
 ) {
   if (any(nchar(peptides) > 15)) {
     stop(

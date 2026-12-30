@@ -3,6 +3,8 @@
 #' Each peptide must be 15 amino acids at
 #' most (use \link{predict_ic50s} to predict the IC50s for longer peptides)
 #' @inheritParams default_params_doc
+#' @param verbose set to \link{TRUE} for more debug information.
+#' By default, this is the \code{verbose} in the \code{mhcnuggets_options}
 #' @param mhcnuggets_output_filename path to a temporary file to write
 #' the MHCnuggets results to. This file will be deleted at the end of
 #' the function if it passes successfully.
@@ -28,7 +30,7 @@ predict_ic50_from_file <- function(
   mhcnuggets_output_filename = mhcnuggetsr::create_temp_peptides_path(
     fileext = ".csv"
   ),
-  verbose = FALSE
+  verbose = mhcnuggets_options$verbose
 ) {
   normalized_peptides_path <- normalizePath(
     peptides_path, mustWork = FALSE
