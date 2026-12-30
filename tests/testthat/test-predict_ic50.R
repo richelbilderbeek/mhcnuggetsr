@@ -86,3 +86,14 @@ test_that("automatic deduction for MHC-II", {
   )
   expect_equal(ic50_2, ic50_na)
 })
+
+test_that("empty peptides give an error", {
+
+  expect_error(
+    predict_ic50(
+      mhcnuggets_options = "irrelevant",
+      peptides = c("AIAACAMLLV", "")
+    ),
+    "'peptides' must not contain an empty peptide"
+  )
+})

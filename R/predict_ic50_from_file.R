@@ -1,7 +1,8 @@
 #' Predict the half maximal inhibitory concentration (aka IC50) (in nM)
 #' for one or more peptides as saved in a file.
 #' Each peptide must be 15 amino acids at
-#' most (use \link{predict_ic50s} to predict the IC50s for longer peptides)
+#' most (use \link{predict_ic50s} to predict the IC50s for longer peptides).
+#' Empty lines are ignored.
 #' @inheritParams default_params_doc
 #' @param verbose set to \link{TRUE} for more debug information.
 #' By default, this is the \code{verbose} in the \code{mhcnuggets_options}
@@ -40,7 +41,8 @@ predict_ic50_from_file <- function(
   )
   mhcnuggetsr::check_file_exists(normalized_peptides_path)
 
-  if (any(nchar(readLines(normalized_peptides_path, warn = FALSE)) > 15)) {
+  peptides <- readLines(normalized_peptides_path, warn = FALSE)
+  if (any(nchar(peptides) > 15)) {
     stop("'peptides' must have lengths of at most 15")
   }
   if (normalized_peptides_path == normalized_output_filename) {
@@ -53,6 +55,24 @@ predict_ic50_from_file <- function(
     )
   }
   mhcnuggetsr::check_mhcnuggets_options(mhcnuggets_options)
+
+  # MHCnuggets predicts an IC50 for an empty line, hence remove these
+  is_empty <- trimws(peptides) == ""
+  if (all(is_empty)) {
+    stop("'peptides_path' must contain at least one peptide")
+  }
+  if (any(is_empty)) {
+    normalized_peptides_path <- normalizePath(
+      mhcnuggetsr::create_temp_peptides_path(), mustWork = FALSE
+    )
+    dir.create(
+      path = dirname(normalized_peptides_path),
+      showWarnings = FALSE,
+      recursive = TRUE
+    )
+    writeLines(text = peptides[!is_empty], con = normalized_peptides_path)
+    on.exit(file.remove(normalized_peptides_path), add = TRUE)
+  }
 
   if (is.na(mhcnuggets_options$mhc_class)) {
     mhc_1_haplotypes <- mhcnuggetsr::get_mhc_1_haplotypes(

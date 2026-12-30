@@ -17,6 +17,8 @@ Newest versions at top.
 
 ### BUG FIXES
 
+ * `predict_ic50_from_file` ignores empty lines, instead of predicting
+   the IC50 of a peptide that does not exist
  * Predict using the cloned MHCnuggets GitHub repository, instead of the
    version on PyPI, which does not work with recent versions of Keras.
    Fixes [#13](https://github.com/richelbilderbeek/mhcnuggetsr/issues/13)

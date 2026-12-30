@@ -31,7 +31,8 @@ By default, this is the \code{verbose} in the \code{mhcnuggets_options}}
 Predict the half maximal inhibitory concentration (aka IC50) (in nM)
 for one or more peptides as saved in a file.
 Each peptide must be 15 amino acids at
-most (use \link{predict_ic50s} to predict the IC50s for longer peptides)
+most (use \link{predict_ic50s} to predict the IC50s for longer peptides).
+Empty lines are ignored.
 }
 \examples{
 if (is_mhcnuggets_installed()) {

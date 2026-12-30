@@ -45,6 +45,9 @@ predict_ic50 <- function(
       "Tip: use 'predict_ic50s' to get the IC50s for longer peptides"
     )
   }
+  if (any(trimws(peptides) == "")) {
+    stop("'peptides' must not contain an empty peptide")
+  }
   normalized_peptides_path <- normalizePath(peptides_path, mustWork = FALSE)
   dir.create(
     path = dirname(normalized_peptides_path),

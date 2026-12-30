@@ -218,3 +218,20 @@ test_that("no output if not verbose", {
   expect_equal(3, nrow(predictions))
   expect_equal(0, length(output))
 })
+
+test_that("empty lines are ignored", {
+
+  if (!is_mhcnuggets_installed()) return()
+
+  peptides_path <- tempfile(fileext = ".txt")
+  writeLines(text = c("AIAACAMLLV", "", "ALVCYIVMPV", ""), con = peptides_path)
+  predictions <- predict_ic50_from_file(
+    peptides_path = peptides_path,
+    mhcnuggets_options = create_mhcnuggets_options(
+      mhc_class = "I",
+      mhc = "HLA-A02:01"
+    )
+  )
+  expect_equal(c("AIAACAMLLV", "ALVCYIVMPV"), predictions$peptide)
+  file.remove(peptides_path)
+})
