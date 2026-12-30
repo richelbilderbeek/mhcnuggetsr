@@ -7,6 +7,7 @@ Newest versions at top.
 ### NEW FEATURES
 
  * Predictions use the `verbose` of the `mhcnuggets_options`
+ * The output of MHCnuggets is hidden, unless `verbose` is `TRUE`
 
 ### MINOR IMPROVEMENTS
 

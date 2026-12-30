@@ -125,12 +125,15 @@ predict_ic50_from_file <- function(
   } else {
     suppressWarnings(
       suppressMessages(
-        predict_module$predict(
-          class_ = mhcnuggets_options$mhc_class,
-          peptides_path = normalized_peptides_path,
-          mhc = mhcnuggets_options$mhc,
-          ba_models = mhcnuggets_options$ba_models,
-          output = normalized_output_filename
+        # Hide what the Python code prints
+        reticulate::py_capture_output(
+          predict_module$predict(
+            class_ = mhcnuggets_options$mhc_class,
+            peptides_path = normalized_peptides_path,
+            mhc = mhcnuggets_options$mhc,
+            ba_models = mhcnuggets_options$ba_models,
+            output = normalized_output_filename
+          )
         )
       )
     )

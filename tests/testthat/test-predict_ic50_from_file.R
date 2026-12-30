@@ -201,3 +201,20 @@ test_that("uses the verbose of the options", {
     "Calling MHCnuggets"
   )
 })
+
+test_that("no output if not verbose", {
+
+  if (!is_mhcnuggets_installed()) return()
+
+  output <- utils::capture.output(
+    predictions <- predict_ic50_from_file(
+      peptides_path = get_example_filename("test_peptides.peps"),
+      mhcnuggets_options = create_mhcnuggets_options(
+        mhc_class = "I",
+        mhc = "HLA-A02:01"
+      )
+    )
+  )
+  expect_equal(3, nrow(predictions))
+  expect_equal(0, length(output))
+})

@@ -76,8 +76,8 @@ example file:
 
 ## How can I suppress the output when making a prediction?
 
-One cannot until MHCnuggets allows to do so. Issue is posted
-[here](https://github.com/KarchinLab/mhcnuggets/issues/17).
+There is no output by default. To see the output,
+use `verbose = TRUE` in `create_mhcnuggets_options`.
 
 ## There is a feature I miss
 
