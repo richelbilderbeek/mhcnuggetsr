@@ -45,7 +45,14 @@ jobs:
 
       # Without MHCnuggets, most tests are skipped.
       # The check above is done without MHCnuggets, as is done by CRAN
+      - name: Install python3-dev, to call Python from R
+        run: sudo apt install -qq python3-dev
+
+      # MHCnuggets is installed for the system Python,
+      # hence R must use that Python too
       - name: Install MHCnuggets
+        env:
+          RETICULATE_PYTHON: /usr/bin/python3
         run: |
           remotes::install_github("richelbilderbeek/ormr")
           remotes::install_github("richelbilderbeek/mhcnuggetsr", ref = Sys.getenv("GITHUB_SHA"))
@@ -54,6 +61,8 @@ jobs:
         shell: Rscript {0}
 
       - name: Test coverage
+        env:
+          RETICULATE_PYTHON: /usr/bin/python3
         run: covr::codecov()
         shell: Rscript {0}
 
