@@ -60,6 +60,9 @@ jobs:
           mhcnuggetsrinstall::install_mhcnuggets()
         shell: Rscript {0}
 
+      - name: Use a numpy that TensorFlow can work with
+        run: /usr/bin/python3 -m pip install --break-system-packages "numpy<2.5"
+
       - name: Test coverage
         env:
           RETICULATE_PYTHON: /usr/bin/python3
