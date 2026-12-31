@@ -43,6 +43,16 @@ jobs:
         run: rcmdcheck::rcmdcheck(args = "--no-manual", error_on = "error")
         shell: Rscript {0}
 
+      # Without MHCnuggets, most tests are skipped.
+      # The check above is done without MHCnuggets, as is done by CRAN
+      - name: Install MHCnuggets
+        run: |
+          remotes::install_github("richelbilderbeek/ormr")
+          remotes::install_github("richelbilderbeek/mhcnuggetsr", ref = Sys.getenv("GITHUB_SHA"))
+          remotes::install_github("richelbilderbeek/mhcnuggetsrinstall", upgrade = "never")
+          mhcnuggetsrinstall::install_mhcnuggets()
+        shell: Rscript {0}
+
       - name: Test coverage
         run: covr::codecov()
         shell: Rscript {0}
